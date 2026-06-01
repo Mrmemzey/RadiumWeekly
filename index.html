@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="hdza's Radium Weekly challenge dashboard for Rec Room players.">
+    <title>hdza's Radium Weekly</title>
+    <link rel="preconnect" href="https://launcher.radie.app">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="hero">
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <nav class="topbar" aria-label="Site">
+          <a class="brand" href="./" aria-label="hdza's Radium Weekly home">
+            <span class="brand-mark">R</span>
+            <span>
+              <strong>Radium Weekly</strong>
+              <small>hdza's challenge board</small>
+            </span>
+          </a>
+          <a class="endpoint-pill" href="https://launcher.radie.app/challenge/active" rel="noreferrer" target="_blank">
+            Live endpoint
+          </a>
+        </nav>
+
+        <section class="hero-content" aria-labelledby="page-title">
+          <p class="kicker">Rec Room challenge tracker</p>
+          <h1 id="page-title">hdza's Radium Weekly</h1>
+          <p class="hero-copy">
+            A clean orange dashboard for the current Radium weekly challenge set.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#challenges">View challenges</a>
+            <button class="button secondary" id="refreshButton" type="button">Refresh data</button>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <section class="status-band" aria-live="polite">
+          <div>
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Loading active challenge...</span>
+          </div>
+          <time id="updatedAt" datetime=""></time>
+        </section>
+
+        <section class="overview" aria-labelledby="overview-title">
+          <div>
+            <p class="section-label">Active weekly</p>
+            <h2 id="overview-title">Challenge summary</h2>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-tile">
+              <span>Event</span>
+              <strong id="eventName">-</strong>
+            </article>
+            <article class="summary-tile">
+              <span>Challenge ID</span>
+              <strong id="eventId">-</strong>
+            </article>
+            <article class="summary-tile">
+              <span>Starts</span>
+              <strong id="startsAt">-</strong>
+            </article>
+            <article class="summary-tile">
+              <span>Ends</span>
+              <strong id="endsAt">-</strong>
+            </article>
+          </div>
+          <div class="timeline" aria-label="Challenge time remaining">
+            <div class="timeline-track">
+              <span id="timelineFill"></span>
+            </div>
+            <div class="timeline-labels">
+              <span id="timelineStart">Starts soon</span>
+              <strong id="timeRemaining">Checking schedule...</strong>
+              <span id="timelineEnd">Ends soon</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="challenge-section" id="challenges" aria-labelledby="challenges-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">This week</p>
+              <h2 id="challenges-title">Challenge list</h2>
+            </div>
+            <span class="count-pill" id="challengeCount">0 challenges</span>
+          </div>
+          <div class="challenge-grid" id="challengeGrid"></div>
+        </section>
+
+        <section class="data-section" aria-labelledby="data-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Complete response</p>
+              <h2 id="data-title">All endpoint data</h2>
+            </div>
+            <button class="copy-button" id="copyButton" type="button">Copy JSON</button>
+          </div>
+          <div class="data-layout">
+            <div class="data-tree" id="dataTree"></div>
+            <pre class="json-panel" id="jsonPanel">{}</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="challengeTemplate">
+      <article class="challenge-card">
+        <div class="challenge-number"></div>
+        <div>
+          <h3></h3>
+          <p></p>
+          <code></code>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
